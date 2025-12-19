@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #f9a8d4;
+  font-size: 16px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0.8; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+/* Tiny drifting clouds */
+.cloud {
+  position: absolute;
+  bottom: 10%;
+  width: 60px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 50px;
+  filter: blur(1px);
+  animation: drift linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  top: -14px;
+}
+
+.cloud::before {
+  left: 8px;
+}
+
+.cloud::after {
+  left: 26px;
+}
+
+/* Cloud drifting */
+@keyframes drift {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+/* Drifting moon */
+.moon {
+  position: absolute;
+  top: 8%;
+  left: -120px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle at 30% 30%, #fff, #e5e7eb);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255,255,255,0.5);
+  animation: moonDrift 90s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes moonDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(120vw); }
+}
+
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fbcfe8;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkle 0.8s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20px) scale(0);
+    opacity: 0;
+  }
+}
+/* Moving + twinkling stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation:
+    twinkle 2.5s ease-in-out infinite,
+    starDrift linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes starDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+/* Gravity drop animation */
+@keyframes dropIn {
+  0% {
+    transform: translateY(-120vh) scale(0.95);
+  }
+  70% {
+    transform: translateY(10px) scale(1.02);
+  }
+  85% {
+    transform: translateY(-6px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Apply drop animation */
+.envelope {
+  animation:
+    dropIn 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    shake 4s ease-in-out infinite 2s;
+}
+
+
+/* Envelope */
+.envelope {
+  width: 340px;
+  height: 220px;
+  background: linear-gradient(145deg, #fbcfe8, #fce7f3);
+  border-radius: 18px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  95% { transform: rotate(0deg); }
+  96% { transform: rotate(1deg); }
+  97% { transform: rotate(-1deg); }
+  98% { transform: rotate(1deg); }
+  99% { transform: rotate(0deg); }
+}
+
+.envelope.open {
+  animation: none;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #f9a8d4, #fbcfe8);
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: transform 1s ease;
+  border-radius: 18px;
+}
+/* Heart seal */
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  background: #ec4899;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 6px;
+  z-index: 5;
+}
+
+.seal::before,
+.seal::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #ec4899;
+  border-radius: 50%;
+}
+
+.seal::before {
+  top: -14px;
+  left: 0;
+}
+
+.seal::after {
+  left: -14px;
+  top: 0;
+}
+
+/* Hide seal when envelope opens */
+.envelope.open .seal {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+@keyframes beat {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+    box-shadow: 0 0 0 rgba(236, 72, 153, 0.6);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.18);
+    box-shadow: 0 0 18px rgba(236, 72, 153, 0.9);
+  }
+}
+
+.seal {
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+/* Stop beat + fade on open */
+.envelope.open .seal {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 312px;
+  height: 192px;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 16px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 1s ease;
+  color: #1e293b;
+  text-align: center;
+}
+
+.envelope.open .letter {
+  opacity: 1;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #ec4899;
+}
+
+#text {
+  font-size: 15.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  font-weight: bold;
+}
+/* Soft fog at bottom */
+.fog {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0)
+  );
+  filter: blur(20px);
+  animation: fogMove 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes fogMove {
+  from {
+    opacity: 0.3;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 0.5;
+    transform: translateX(20px);
+  }
+}
+
+
+</style>
+</head>
+
+/<body>
+<div class="moon"></div>
+<div class="fog"></div>
+<div class="envelope" onclick="openEnvelope(this)">
+  <div class="flap"></div>
+<div class="seal"></div>
+  <div class="letter">
+    <div class="name">For You  My JISHU💖</div>
+    <div id="text"></div>
+  </div>
+</div>
+
+<!-- Soft background music -->
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Tiny clouds generator */
+setInterval(() => {
+  const cloud = document.createElement("div");
+  cloud.className = "cloud";
+
+  const size = 40 + Math.random() * 30;
+  cloud.style.width = size + "px";
+  cloud.style.height = size / 3 + "px";
+
+  cloud.style.bottom = 20 + Math.random() * 50 + "%";
+  cloud.style.animationDuration = (25 + Math.random() * 20) + "s";
+  cloud.style.opacity = 0.4 + Math.random() * 0.3;
+
+  document.body.appendChild(cloud);
+
+  setTimeout(() => cloud.remove(), 60000);
+}, 4000);
+
+function createSparkle() {
+  const seal = document.querySelector(".seal");
+  if (!seal) return;
+
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+
+  const x = Math.random() * 20 - 10;
+  const y = Math.random() * 20 - 10;
+
+  sparkle.style.left = `calc(50% + ${x}px)`;
+  sparkle.style.top = `calc(50% + ${y}px)`;
+
+  seal.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 800);
+}
+
+/* Sparkle every beat */
+setInterval(createSparkle, 800);
+
+/* Short message */
+const message =
+`Just a small note to remind you my world,my universe
+You are very special for me I love you toooo much my  sunflower, my rasmalai🌸You just made my life
+--from your AADI`;
+
+let i = 0;
+function typeText() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 45);
+  }
+}
+
+let ready = false;
+
+// allow interaction only after drop
+setTimeout(() => {
+  ready = true;
+}, 2000);
+
+function openEnvelope(el) {
+  if (!ready) return;
+
+  if (!el.classList.contains("open")) {
+    el.style.pointerEvents = "none";
+
+    setTimeout(() => {
+      el.classList.add("open");
+      document.getElementById("bgMusic").play();
+      setTimeout(typeText, 600);
+    }, 3000); // heart beats before opening
+  }
+}
+  
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "-20px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 350);
+
+/* Stars generator (slow moving) */
+for (let i = 0; i < 60; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+
+  star.style.top = Math.random() * 40 + "%";   // top area only
+  star.style.left = Math.random() * 100 + "%";
+
+  // Different speeds for realism
+  star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.animationDuration =
+    (2 + Math.random() * 2) + "s, " +  // twinkle
+    (40 + Math.random() * 40) + "s";   // drift (slow)
+
+  document.body.appendChild(star);
+}
+
+</script>
+<div class="fog"></div>
+</body>
+</html>
